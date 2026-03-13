@@ -1,0 +1,54 @@
+# FUENTE: archivo, webcam o RTSP (si se deja vacío, se construye con ip/username/...):
+video_source=./V1.mp4
+# video_source=0
+# video_source=rtsp://admin:12345@192.168.1.64:554/cam/realmonitor?channel=1&subtype=0
+
+# Si video_source está vacío, se arma RTSP:
+ip=192.168.1.64
+username=admin
+password=12345
+rtsp_port=554
+channel=1
+subtype=0
+
+# Detector
+model=model/public/ultra-lightweight-face-detection-rfb-320/FP16/ultra-lightweight-face-detection-rfb-320.xml
+confidence=0.9
+overlap=0.7
+device=CPU
+
+# Preproceso / ventana
+width=960
+flip=false
+window_title=Stream (q to quit)
+
+# Control de latencias y logging
+read_warn_ms=150
+infer_warn_ms=120
+log_every_n=60
+log_file=stream.log
+log_level=DEBUG
+log_max_mb=5
+log_backups=2
+
+use_sort=true
+sort_iou_threshold=0.3
+sort_max_age=30
+sort_min_hits=2
+
+waitkey_ms=23
+
+# --- Reconocimiento ---
+recog_enable=true
+recog_model_path=model/facenet_ir/20180408-102900.xml
+recog_preset=facenet  
+recog_device=CPU
+recog_index_path=db_faces.hnsw
+recog_items_csv=items.csv
+recog_every_n=4
+recog_topk=2
+recog_cos_thr=0.63
+recog_margin_px=8
+recog_show_scores=false
+recog_log_scores=true
+recog_show_topk=1

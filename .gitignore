@@ -1,0 +1,9 @@
+*.log
+*.mp4
+/build
+/openvino_cache
+*.PUB
+*.zip
+*.hnsw
+/hnswlib
+*.csv
